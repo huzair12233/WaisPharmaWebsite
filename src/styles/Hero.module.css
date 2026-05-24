@@ -1,0 +1,213 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg-base);
+  overflow: hidden;
+  padding-top: 88px; /* nav height */
+}
+
+/* Subtle radial glow in top-right where the 3D element sits */
+.bgGlow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 55%;
+  height: 80%;
+  background: radial-gradient(ellipse at 70% 30%, rgba(35, 122, 59, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Two-column layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: var(--space-lg);
+  }
+}
+
+/* ── Text column ── */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+}
+
+.headlineItalic {
+  font-style: italic;
+  color: var(--color-primary);
+  display: block;
+}
+
+.subtext {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+
+/* ── CTAs ── */
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+/* ── Trust badges ── */
+.badges {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+  width: 100%;
+}
+
+.badge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 20px 0 0;
+}
+
+.badge + .badge {
+  padding-left: 20px;
+  border-left: 1px solid var(--color-border);
+}
+
+.badgeValue {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.badgeLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Visual column (3D canvas) ── */
+.visualCol {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 540px;
+  justify-self: center;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .visualCol {
+    max-width: 360px;
+    order: -1;
+  }
+}
+
+/* Fallback for when Three.js is loading */
+.capsuleFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capsuleStatic {
+  width: 60%;
+  height: auto;
+  object-fit: contain;
+  /* CSS float animation on mobile fallback */
+  animation: floatStatic 3s ease-in-out infinite;
+}
+
+@keyframes floatStatic {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ── Scroll CTA ── */
+.scrollCta {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.scrollLine {
+  display: block;
+  width: 1.5px;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--color-primary));
+  border-radius: 2px;
+}
+
+.scrollText {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Mobile: disable 3D, show static capsule ── */
+@media (max-width: 480px) {
+  .visualCol {
+    aspect-ratio: 4 / 3;
+  }
+
+  .badges {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .badge {
+    min-width: 100px;
+  }
+
+  .badge + .badge {
+    border-left: none;
+    padding-left: 0;
+  }
+}
